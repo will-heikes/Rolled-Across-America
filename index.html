@@ -150,6 +150,7 @@ td .build{color:var(--muted);font-size:13px;max-width:44ch}
 .scrim{position:fixed;inset:0;background:rgba(20,12,6,.38);z-index:20}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--surface);z-index:21;box-shadow:var(--shadow);overflow-y:auto;padding-block:max(20px,env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-bottom,0px));padding-left:22px;padding-right:max(22px,env(safe-area-inset-right,0px))}
 .dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dphoto{margin:14px 0 4px}.dphoto img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--line)}.dphoto figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .close{border:1px solid var(--line);background:var(--sunk);border-radius:8px;padding:6px 10px;cursor:pointer}
 .drawer h2{font-size:30px;font-weight:800;letter-spacing:-.01em;margin-top:4px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:10px 0 16px}
@@ -497,6 +498,7 @@ const HDRAFTS=new Set([...Object.values(HISTORY),...Object.values(ALT_HIST).map(
 function isHDraft(t){return !t||HDRAFTS.has(t)}
 function histFor(code,roll){if(roll===BY[code].roll)return HISTORY[code]||"";const a=ALT_HIST[code+"|"+roll];return a?a[1]:""}
 function whyFor(code,roll){if(roll===BY[code].roll)return BY[code].why;const a=ALT_HIST[code+"|"+roll];return a?a[0]:""}
+const PHOTOS={TGIV:["photos/tgiv.jpg","Baked for Thanksgiving, November 26, 2026"],BOOK:["photos/book.jpg","Baked for book club, November 21, 2026"]};
 const CONF_LABEL={1:"Unsure: probably swap it",2:"Shaky: needs a better idea",3:"Maybe: test it before committing",4:"Likely: small tweaks at most",5:"Confident: this is the one"};
 const CONF_KEYS=[["1","1 · Unsure"],["2","2 · Shaky"],["3","3 · Maybe"],["4","4 · Likely"],["5","5 · Confident"],["L","Locked"]];
 function confKey(r){return r.locked?"L":String(r.conf)}
@@ -579,6 +581,7 @@ function renderDrawer(code){
   const dr=document.getElementById("drawer");
   dr.innerHTML=`<div class="dhead"><div><div class="eyebrow">${r.special?"Holiday special":"Roll #"+NUM[r.code]+" of 56"} · ${esc(r.state)}</div><h2 id="d-title">${esc(r.roll)}</h2></div><button class="close" id="d-close">Close</button></div>
   <div class="meta"><span class="mono">Bake ${fmt(bakeDateOf(r.code),1)}</span><span class="mono">Posts ${fmt(postDate(r.week),1)}</span>${HOLIDAY[r.week]?`<span>${HOLIDAY[r.week]}</span>`:""}${r.home?'<span class="tag home" style="margin:0">lived here</span>':""}${r.savory?'<span class="tag" style="margin:0">savory</span>':""}</div>
+  ${PHOTOS[r.code]?`<figure class="dphoto"><img src="${PHOTOS[r.code][0]}" alt="${esc(r.roll)} in the pan" loading="lazy" width="900" height="1200"><figcaption>${PHOTOS[r.code][1]}</figcaption></figure>`:""}
   <div class="facts"><div><small>Effort</small>${r.diff}</div><div><small>Cost</small>${r.cost}</div><div><small>Bake</small>${r.special?"Special":(BAKE_OF[r.code]+1)+" of "+BAKES.length}</div></div>
   <div class="why">${r.why?`<b>Why it fits:</b> ${esc(r.why)}<br>`:""}${r.roll===d.roll?`<b>Season:</b> ${esc(d.season)}`:""}</div>
   ${d.flag?`<div class="flagbox">${esc(d.flag)}</div>`:""}
