@@ -581,7 +581,7 @@ function renderDrawer(code){
   const dr=document.getElementById("drawer");
   dr.innerHTML=`<div class="dhead"><div><div class="eyebrow">${r.special?"Holiday special":"Roll #"+NUM[r.code]+" of 56"} · ${esc(r.state)}</div><h2 id="d-title">${esc(r.roll)}</h2></div><button class="close" id="d-close">Close</button></div>
   <div class="meta"><span class="mono">Bake ${fmt(bakeDateOf(r.code),1)}</span><span class="mono">Posts ${fmt(postDate(r.week),1)}</span>${HOLIDAY[r.week]?`<span>${HOLIDAY[r.week]}</span>`:""}${r.home?'<span class="tag home" style="margin:0">lived here</span>':""}${r.savory?'<span class="tag" style="margin:0">savory</span>':""}</div>
-  ${PHOTOS[r.code]?`<figure class="dphoto"><img src="${PHOTOS[r.code][0]}" alt="${esc(r.roll)} in the pan" loading="lazy" width="900" height="1200"><figcaption>${PHOTOS[r.code][1]}</figcaption></figure>`:""}
+  ${PHOTOS[r.code]?`<figure class="dphoto"><img src="${PHOTOS[r.code][0]}" alt="${esc(r.roll)} in the pan" loading="lazy" width="1200" height="1500"><figcaption>${PHOTOS[r.code][1]}</figcaption></figure>`:""}
   <div class="facts"><div><small>Effort</small>${r.diff}</div><div><small>Cost</small>${r.cost}</div><div><small>Bake</small>${r.special?"Special":(BAKE_OF[r.code]+1)+" of "+BAKES.length}</div></div>
   <div class="why">${r.why?`<b>Why it fits:</b> ${esc(r.why)}<br>`:""}${r.roll===d.roll?`<b>Season:</b> ${esc(d.season)}`:""}</div>
   ${d.flag?`<div class="flagbox">${esc(d.flag)}</div>`:""}
